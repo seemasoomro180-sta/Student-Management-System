@@ -178,7 +178,7 @@ function Students() {
                             <thead className="bg-[#eeede3] text-[#62664c]">
 
                                 <tr>
-                                    <th className="p-4">Student ID</th>
+                                 
                                     <th className="p-4">Name</th>
                                     <th className="p-4">Course</th>
                                     <th className="p-4">Batch</th>
