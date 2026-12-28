@@ -15,7 +15,7 @@ function Students() {
     const [editStudent, setEditStudent] = useState(null);
 
     async function getStudents() {
-        const response = await fetch("http://localhost:5000/api/students");
+        const response = await fetch(`${API_URL}/api/students`);
 
         const data = await response.json();
 
