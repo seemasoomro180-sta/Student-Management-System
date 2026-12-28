@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { Search, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
-import { API_URL } from "../config";
+import { API_URL } from "/config";
 function Activestudents() {
   const [students, setStudents] = useState([]);
   const [search, setSearch] = useState("");

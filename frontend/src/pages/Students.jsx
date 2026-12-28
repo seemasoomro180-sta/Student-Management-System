@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { Search, Plus, Trash2, Pencil, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
-import { API_URL } from "../config";
+import { API_URL } from "/config";
 
 function Students() {
 
