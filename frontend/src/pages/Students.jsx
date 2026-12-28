@@ -209,7 +209,7 @@ function Students() {
                                             className="border-t border-[#eeece2] text-[#62664c] transition hover:bg-[#faf9f3]"
                                         >
 
-                                            <td className="p-4">{student.studentId}</td>
+                                     
 
                                             <td className="p-4 font-medium text-[#414632]">
                                                 {student.name}
