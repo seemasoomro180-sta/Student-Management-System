@@ -2,67 +2,84 @@
 import { useState, useEffect } from "react";
 import { Search, Plus, Trash2, Pencil, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
+import { API_URL } from "../config";
 
 function Students() {
 
     const [students, setStudents] = useState([]);
-
     const [search, setSearch] = useState("");
     const [status, setStatus] = useState("All");
     const [course, setCourse] = useState("All");
     const [batch, setBatch] = useState("All");
-
     const [editStudent, setEditStudent] = useState(null);
 
     async function getStudents() {
-        const response = await fetch(`${API_URL}/api/students`);
+        try {
+            const response = await fetch(`${API_URL}/api/students`);
 
-        const data = await response.json();
+            if (!response.ok) {
+                throw new Error("Unable to fetch students.");
+            }
 
-        setStudents(data);
+            const data = await response.json();
+            setStudents(data);
+
+        } catch (error) {
+            console.error(error);
+        }
     }
 
     async function remove(student) {
+        try {
+            const response = await fetch(
+                `${API_URL}/api/students/${student._id}`,
+                {
+                    method: "DELETE"
+                }
+            );
 
-        await fetch(
-            `http://localhost:5000/api/students/${student._id}`,
-            {
-                method: "DELETE"
+            if (!response.ok) {
+                throw new Error("Student could not be deleted.");
             }
-        );
 
-        setStudents(students.filter(
-            (s) => s._id !== student._id
-        ));
+            setStudents((prevStudents) =>
+                prevStudents.filter((s) => s._id !== student._id)
+            );
+
+        } catch (error) {
+            alert(error.message);
+        }
     }
 
     async function updateStudent() {
+        try {
+            const response = await fetch(
+                `${API_URL}/api/students/${editStudent._id}`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(editStudent)
+                }
+            );
 
-        const response = await fetch(
-            `http://localhost:5000/api/students/${editStudent._id}`,
-            {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(editStudent)
+            if (!response.ok) {
+                throw new Error("Student could not be updated.");
             }
-        );
 
-        if (!response.ok) {
-            alert("Student could not be updated.");
-            return;
+            setStudents((prevStudents) =>
+                prevStudents.map((s) =>
+                    s._id === editStudent._id ? editStudent : s
+                )
+            );
+
+            setEditStudent(null);
+            alert("Student Updated!");
+
+        } catch (error) {
+            alert(error.message);
         }
-
-        setStudents(
-            students.map((s) =>
-                s._id === editStudent._id ? editStudent : s
-            )
-        );
-
-        setEditStudent(null);
-
-        alert("Student Updated!");
     }
 
     useEffect(() => {
@@ -74,17 +91,15 @@ function Students() {
 
             <div className="mx-auto w-full max-w-7xl">
 
-
                 <div className="flex flex-col gap-4 px-2 py-3 sm:flex-row sm:items-center sm:justify-between">
 
                     <div>
 
                         <Link
                             to="/"
-                            className="mb-3 flex w-fit items-center gap-2   px-4 py-2.5 text-sm font-medium text-[#62664c] transition hover:bg-[#eeede3]"
+                            className="mb-3 flex w-fit items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#62664c] transition hover:bg-[#eeede3]"
                         >
                             <ArrowLeft size={18} />
-                            
                         </Link>
 
                         <h1 className="text-2xl font-bold text-[#414632] sm:text-3xl">
@@ -102,8 +117,6 @@ function Students() {
                     </Link>
 
                 </div>
-
-      
 
                 <div className="mt-4 grid grid-cols-1 gap-3 rounded-xl border border-[#e5e1d2] bg-[#fffefa] p-4 sm:grid-cols-2 lg:grid-cols-4">
 
@@ -155,8 +168,6 @@ function Students() {
                     </select>
 
                 </div>
-
-             
 
                 <div className="mt-5 w-full overflow-hidden rounded-xl border border-[#e5e1d2] bg-[#fffefa]">
 
@@ -243,7 +254,7 @@ function Students() {
                                                     </button>
 
                                                     <Link
-                                                        to="/studentsdetails"
+                                                        to="/Studentsdetails"
                                                         state={{ student: student }}
                                                         className="whitespace-nowrap rounded-lg bg-[#737b4b] px-3 py-2 text-xs text-white transition hover:bg-[#60683d]"
                                                     >
@@ -272,8 +283,6 @@ function Students() {
 
                 </div>
 
-             
-
                 {editStudent && (
 
                     <div className="mt-5 rounded-xl border border-[#e5e1d2] bg-[#fffefa] p-4 sm:p-6">
@@ -285,7 +294,7 @@ function Students() {
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
                             <input
-                                value={editStudent.name}
+                                value={editStudent.name || ""}
                                 onChange={(e) =>
                                     setEditStudent({
                                         ...editStudent,
@@ -297,7 +306,7 @@ function Students() {
                             />
 
                             <input
-                                value={editStudent.fathername}
+                                value={editStudent.fathername || ""}
                                 onChange={(e) =>
                                     setEditStudent({
                                         ...editStudent,
@@ -309,7 +318,7 @@ function Students() {
                             />
 
                             <input
-                                value={editStudent.email}
+                                value={editStudent.email || ""}
                                 onChange={(e) =>
                                     setEditStudent({
                                         ...editStudent,
@@ -321,7 +330,7 @@ function Students() {
                             />
 
                             <input
-                                value={editStudent.phone}
+                                value={editStudent.phone || ""}
                                 onChange={(e) =>
                                     setEditStudent({
                                         ...editStudent,

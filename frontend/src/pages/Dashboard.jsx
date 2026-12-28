@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { Users, UserCheck, UserX, UserPlus, ArrowRight } from "lucide-react";
-
+import { API_URL } from "../config";
 function Dashboard() {
 
     const [students, setStudents] = useState([]);
